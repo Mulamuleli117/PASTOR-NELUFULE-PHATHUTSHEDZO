@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover where Ps Nelufule will be ministering.">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>Events | Ps Nelufule Phathutshedzo Ministry</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <style>
+    .event-image{ width:100%; max-width:420px; height:auto; object-fit:contain; background:#0a1a5e; border-radius:4px; grid-column:1 / -1; margin-bottom:5px; cursor:pointer; display:block; }
+    .event-date{ font-size:28px; font-weight:600; line-height:1.1; text-align:center; }
+    .event-date small{ display:block; font-size:11px; letter-spacing:2px; color:var(--muted); margin-top:4px; }
+    .event-venue{ font-size:13px; color:#666; margin:6px 0 0; }
+    .event-links{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .event-links a{ font-size:11px; letter-spacing:1px; padding:10px 14px; border-radius:4px; text-decoration:none; font-weight:700; }
+    .event-links .btn-maps{ background:#111; color:#fff; }
+    .event-links .btn-reg{ background:#c9a227; color:#fff; }
+    .gallery-modal{ position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:100; display:none; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
+    .gallery-modal.open{ display:flex; }
+    .gallery-modal img{ max-width:92%; max-height:70vh; object-fit:contain; border-radius:6px; }
+    .gallery-modal h3{ color:white; font:400 26px var(--serif); margin:18px 0 5px; text-align:center; }
+    .gallery-modal p{ color:#ccc; font-size:14px; text-align:center; max-width:600px; margin:0; }
+    .gallery-close{ position:absolute; top:18px; right:22px; background:none; border:0; color:white; font-size:40px; cursor:pointer; }
+    .gallery-nav{ display:flex; gap:12px; margin-top:20px; }
+    .gallery-nav button{ background:white; color:black; border:0; padding:12px 22px; font-size:11px; letter-spacing:2px; cursor:pointer; border-radius:2px; }
+    .gallery-counter{ color:#aaa; font-size:12px; letter-spacing:2px; margin-top:12px; }
+    @media(max-width:600px){ .event-date{ font-size:20px; text-align:left; } .event-date small{ display:inline; margin-left:6px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">PS</span><span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span></a>
+    <button class="menu-toggle" id="menuButton" aria-expanded="false" aria-controls="navigation">MENU <span class="bars"><i></i><i></i></span></button>
+  </header>
+  <nav class="nav-overlay" id="navigation" aria-hidden="true">
+    <div class="nav-top"><span>PS NELUFULE PHATHUTSHEDZO MINISTRY</span><button class="nav-close" id="closeMenu" aria-label="Close menu">×</button></div>
+    <div class="nav-links">
+      <a data-page href="index.html"><small>01</small>HOME</a>
+      <a data-page href="about.html"><small>02</small>ABOUT</a>
+      <a data-page href="media.html"><small>03</small>MEDIA</a>
+      <a data-page href="events.html"><small>04</small>EVENTS</a>
+      <a data-page href="prayer.html"><small>05</small>PRAYER REQUEST</a>
+      <a data-page href="invite.html"><small>06</small>INVITE THE PASTOR</a>
+    </div>
+    <p class="nav-foot">BEARING HIS WORD AND POWER TO THE NATIONS</p>
+  </nav>
+  <main>
+    <section class="page-hero"><div class="container">
+        <span class="page-kicker">WHERE PS NELUFULE WILL BE MINISTERING</span>
+        <h1 class="display">Upcoming <em class="gold">Events.</em></h1>
+        <p>Find where Ps Nelufule has been invited to preach. Come and attend, worship and be blessed together.</p>
+    </div></section>
+    <section class="section"><div class="container">
+        <div class="section-label"><span>01</span><span>MINISTRY CALENDAR</span></div>
+        <div class="filter-bar"><button class="active" data-filter="all">ALL</button><button data-filter="upcoming">UPCOMING</button><button data-filter="past">PAST</button></div>
+        <div id="eventList" class="event-list"></div>
+        <p style="color:var(--muted);font-size:13px;margin-top:25px">Click any event photo to view it in the gallery.</p>
+    </div></section>
+  </main>
+  <div class="gallery-modal" id="galleryModal">
+    <button class="gallery-close" id="galleryClose">×</button>
+    <img id="galleryImage" src="" alt="">
+    <h3 id="galleryTitle"></h3><p id="galleryDesc"></p>
+    <div class="gallery-nav"><button id="galleryPrev">← PREV</button><button id="galleryNext">NEXT →</button></div>
+    <div class="gallery-counter" id="galleryCounter"></div>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">PS</span><span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span></a>
+        <p class="footer-tagline">BEARING HIS WORD AND POWER TO THE NATIONS.</p>
+      </div>
+    <div class="footer-links">
+      <a href="about.html">ABOUT</a>
+      <a href="media.html">MEDIA</a>
+      <a href="events.html">EVENTS</a>
+      <a href="prayer.html">PRAYER</a>
+      <a href="invite.html">INVITE THE PASTOR</a>
+    </div>
+  </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> PS NELUFULE PHATHUTSHEDZO MINISTRY. ALL RIGHTS RESERVED.</span>
+      <a class="footer-admin" href="admin.html">ADMIN LOGIN ↗</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const menuBtn = document.getElementById('menuButton');
+      const nav = document.getElementById('navigation');
+      const closeBtn = document.getElementById('closeMenu');
+      if(menuBtn && nav && !menuBtn.dataset.bound){
+        menuBtn.dataset.bound = "1";
+        menuBtn.addEventListener('click', () => {
+          nav.classList.add('open'); nav.setAttribute('aria-hidden','false');
+          menuBtn.setAttribute('aria-expanded','true'); document.body.classList.add('menu-open');
+        });
+      }
+      if(closeBtn && nav){
+        closeBtn.addEventListener('click', () => {
+          nav.classList.remove('open'); nav.setAttribute('aria-hidden','true');
+          if(menuBtn) menuBtn.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open');
+        });
+      }
+      document.querySelectorAll('.nav-links a').forEach(a=>{
+        a.addEventListener('click', ()=>{ if(nav) nav.classList.remove('open'); document.body.classList.remove('menu-open'); });
+      });
+      const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+    })();
+
+    // FALLBACK ONLY - used only if Supabase fails. Do NOT merge with Supabase data.
+    const PAGE_EVENTS = [
+      { title: "Encounter '26 Conference",
+       startDate: "2026-12-17",
+        endDate: "2026-12-19", 
+        description: "Youth Conference. Ps Nelufule will be ministering.",
+         image: "assets/1.jpg" }
+    ];
+    let currentGalleryIndex = 0; let galleryEvents = [];
+    function openGallery(i){ currentGalleryIndex=i; showGalleryImage(); document.getElementById("galleryModal").classList.add("open"); document.body.style.overflow="hidden"; }
+    function showGalleryImage(){ const ev=galleryEvents[currentGalleryIndex]; if(!ev) return; document.getElementById("galleryImage").src=ev.image; document.getElementById("galleryTitle").textContent=ev.title; document.getElementById("galleryDesc").textContent=ev.description||""; document.getElementById("galleryCounter").textContent=(currentGalleryIndex+1)+" / "+galleryEvents.length; }
+    function closeGallery(){ document.getElementById("galleryModal").classList.remove("open"); document.body.style.overflow=""; }
+    document.getElementById("galleryClose").addEventListener("click", closeGallery);
+    document.getElementById("galleryModal").addEventListener("click", e=>{ if(e.target.id==="galleryModal") closeGallery(); });
+    document.getElementById("galleryPrev").addEventListener("click", ()=>{ if(!galleryEvents.length) return; currentGalleryIndex=(currentGalleryIndex-1+galleryEvents.length)%galleryEvents.length; showGalleryImage(); });
+    document.getElementById("galleryNext").addEventListener("click", ()=>{ if(!galleryEvents.length) return; currentGalleryIndex=(currentGalleryIndex+1)%galleryEvents.length; showGalleryImage(); });
+    document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeGallery(); });
+
+    function getEventDate(ev){ return ev.startDate || ev.start_date || ev.date; }
+    function getEventEnd(ev){ return ev.endDate || ev.end_date || null; }
+    function formatDateRange(ev){
+      const startRaw = getEventDate(ev);
+      if(!startRaw) return { main: "TBA", sub: "" };
+      const start=new Date(startRaw); const endRaw=getEventEnd(ev); const end=endRaw?new Date(endRaw):null;
+      if(isNaN(start.getTime())) return { main: "TBA", sub: "" };
+      if(!end || isNaN(end.getTime()) || start.getTime()===end.getTime()) return { main: start.toLocaleDateString(undefined,{day:"2-digit",month:"short"}), sub: String(start.getFullYear()) };
+      if(start.getMonth()===end.getMonth()&&start.getFullYear()===end.getFullYear()) return { main: start.toLocaleDateString(undefined,{month:"short"})+" "+start.getDate()+"-"+end.getDate(), sub: String(start.getFullYear()) };
+      return { main: start.toLocaleDateString(undefined,{day:"2-digit",month:"short"})+" - "+end.toLocaleDateString(undefined,{day:"2-digit",month:"short"}), sub: String(start.getFullYear()) };
+    }
+
+    function normalizeEvent(ev){
+      return {
+        title: ev.title || "Untitled Event",
+        description: ev.description || "",
+        startDate: getEventDate(ev),
+        endDate: getEventEnd(ev),
+        image: ev.image || "",
+        venue: ev.venue || "",
+        maps_link: ev.maps_link || "",
+        registration_link: ev.registration_link || ""
+      };
+    }
+
+    async function getAllEvents(){
+      // FIXED: Supabase is source of truth. Only use PAGE_EVENTS if Supabase fails or is empty AND no connection.
+      if(typeof supabaseClient === "undefined" || !supabaseClient) return PAGE_EVENTS.map(normalizeEvent);
+      try{
+        const { data, error } = await supabaseClient.from("events").select("*").order("start_date",{ascending:true});
+        if(error) throw error;
+        if(!data || !data.length) return PAGE_EVENTS.map(normalizeEvent);
+        // Deduplicate by title + start_date (prevents double Encounter '26)
+        const seen = new Set();
+        const clean = [];
+        for(const raw of data){
+          const ev = normalizeEvent(raw);
+          const key = (ev.title||"").toLowerCase().trim() + "|" + (ev.startDate||"");
+          if(seen.has(key)) continue;
+          seen.add(key);
+          clean.push(ev);
+        }
+        return clean;
+      }catch(e){ console.log("Events load failed, using fallback", e); return PAGE_EVENTS.map(normalizeEvent); }
+    }
+
+    async function renderPageEvents(filter="all"){
+      const list=document.getElementById("eventList"); if(!list) return;
+      list.innerHTML='<p style="color:#999;padding:20px 0;">Loading events...</p>';
+      const allEvents = await getAllEvents();
+      const now=new Date(); now.setHours(0,0,0,0);
+      const chosen=allEvents.filter(ev=>{
+        const d = getEventDate(ev);
+        if(!d) return filter==="all";
+        const evDate=new Date(d); const evEndRaw=getEventEnd(ev); const evEnd=evEndRaw?new Date(evEndRaw):evDate;
+        if(filter==="all") return true; if(filter==="upcoming") return evEnd>=now; return evEnd<now;
+      });
+      // FIXED: gallery list = only chosen events WITH image, in same order as displayed
+      galleryEvents=chosen.filter(ev=>ev.image); list.innerHTML="";
+      if(!chosen.length){ list.innerHTML='<div class="empty-state"><span>✳</span><p>No events are currently scheduled.</p><small>Check back soon for ministry updates.</small></div>'; return; }
+      chosen.forEach(ev=>{
+        const row=document.createElement("article"); row.className="event-row";
+        const d=formatDateRange(ev);
+        row.innerHTML=`<div class="event-date">${d.main}<small>${d.sub}</small></div><div><h3></h3><p></p><p class="event-venue"></p><div class="event-links"></div></div><a class="under-link" href="invite.html">ENQUIRE ↗</a>`;
+        row.querySelector("h3").textContent=ev.title; row.querySelector("p").textContent=ev.description||"";
+        const venueEl = row.querySelector(".event-venue");
+        if(ev.venue) venueEl.textContent = "📍 " + ev.venue;
+        const linksEl = row.querySelector(".event-links");
+        if(ev.maps_link){ const a=document.createElement("a"); a.href=ev.maps_link; a.target="_blank"; a.rel="noopener"; a.className="btn-maps"; a.textContent="VIEW MAP ↗"; linksEl.append(a); }
+        if(ev.registration_link){ const a=document.createElement("a"); a.href=ev.registration_link; a.target="_blank"; a.rel="noopener"; a.className="btn-reg"; a.textContent="REGISTER ↗"; linksEl.append(a); }
+        if(ev.image){
+          const img=document.createElement("img"); img.src=ev.image; img.alt=ev.title; img.className="event-image"; img.loading="lazy";
+          img.onerror=()=>{ img.style.display='none'; };
+          // FIXED: find index in galleryEvents, not in chosen
+          const gi=galleryEvents.indexOf(ev);
+          img.addEventListener("click",()=>{ if(gi>=0) openGallery(gi); });
+          row.prepend(img);
+        }
+        list.append(row);
+      });
+    }
+    renderPageEvents();
+    document.querySelectorAll("[data-filter]").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active", x===b));
+        renderPageEvents(b.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>

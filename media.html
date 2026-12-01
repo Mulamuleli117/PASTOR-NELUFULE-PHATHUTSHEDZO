@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Watch ministry videos and listen to audio messages from Ps Nelufule Phathutshedzo Ministry.">
+<meta name="theme-color" content="#f8f8f4">
+<title>Media | Ps Nelufule Phathutshedzo Ministry</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+<style>
+  .media-card{ background:#fff; border:1px solid #eee; border-radius:8px; overflow:hidden; margin-bottom:20px; }
+  .media-card iframe, .media-card audio, .media-card video{ width:100%; display:block; }
+  .media-card audio{ margin:10px 0; }
+  .media-body{ padding:16px; }
+  .media-body h3{ margin:0 0 6px; font-size:19px; }
+  .media-body p{ color:#666; font-size:14px; margin:0 0 12px; }
+  .like-row{ display:flex; gap:10px; align-items:center; margin:10px 0; }
+  .like-btn{ background:#111; color:#fff; border:0; padding:9px 16px; border-radius:20px; cursor:pointer; font-size:13px; }
+  .like-btn.liked{ background:#c0392b; }
+  .like-count{ font-size:13px; color:#666; font-weight:bold; }
+  .comment-box{ border-top:1px solid #eee; padding-top:12px; margin-top:12px; }
+  .comment-box input, .comment-box textarea{ width:100%; padding:10px; border:1px solid #ddd; border-radius:4px; margin-bottom:8px; font-size:14px; box-sizing:border-box; }
+  .comment-box button{ background:#c9a227; color:#fff; border:0; padding:10px 16px; cursor:pointer; border-radius:4px; font-size:12px; letter-spacing:1px; }
+  .comment-item{ background:#f9f9f9; padding:10px; border-radius:6px; margin-top:8px; }
+  .comment-item b{ font-size:13px; }
+  .comment-item p{ margin:4px 0 0; font-size:13px; color:#333; }
+  .comment-item small{ color:#999; font-size:11px; }
+  .empty-media{ text-align:center; color:#999; padding:30px; }
+  .media-frame{ aspect-ratio:16/9; background:#111; }
+  .media-frame iframe{ height:100%; }
+  .tiktok-frame{ background:#000; display:flex; justify-content:center; padding:0; }
+  .tiktok-frame iframe{ width:100%; max-width:420px; height:600px; border:0; }
+  @media(max-width:600px){ .tiktok-frame iframe{ height:540px; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+ <a class="brand" href="index.html"><span class="brand-mark">PS</span><span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span></a>
+ <button class="menu-toggle" id="menuButton" aria-expanded="false" aria-controls="navigation">MENU <span class="bars"><i></i><i></i></span></button>
+</header>
+<nav class="nav-overlay" id="navigation" aria-hidden="true">
+ <div class="nav-top"><span>PS NELUFULE PHATHUTSHEDZO MINISTRY</span><button class="nav-close" id="closeMenu" aria-label="Close menu">×</button></div>
+ <div class="nav-links"><a data-page href="index.html"><small>01</small>HOME</a><a data-page href="about.html"><small>02</small>ABOUT</a><a data-page href="media.html"><small>03</small>MEDIA</a><a data-page href="events.html"><small>04</small>EVENTS</a><a data-page href="prayer.html"><small>05</small>PRAYER REQUEST</a><a data-page href="invite.html"><small>06</small>INVITE THE PASTOR</a></div><p class="nav-foot">BEARING HIS WORD AND POWER TO THE NATIONS</p>
+</nav>
+<main>
+<section class="page-hero media-hero"><div class="container"><span class="page-kicker">WATCH • LISTEN • GROW</span><h1 class="display">Faith comes<br><em>by hearing.</em></h1><p>Spend time in the Word. Watch ministry messages, listen to audio teachings, like and comment.</p><a class="dark-button media-jump" href="#videos">EXPLORE MEDIA <span>↓</span></a></div></section>
+
+<!-- 01 YOUTUBE -->
+<section class="section" id="videos"><div class="container">
+ <div class="section-label"><span>01</span><span>YOUTUBE VIDEOS</span></div>
+ <h2 class="display">Watch & be<br><em>encouraged.</em></h2>
+ <p class="media-intro">Like your favourite and leave a comment. Likes + Approved Comments are visible to everyone.</p>
+ <div id="videoGrid" class="media-grid media-grid-enhanced" aria-live="polite"></div>
+</div></section>
+
+<!-- 02 TIKTOK - UNDER YOUTUBE -->
+<section class="section alt" id="tiktok"><div class="container">
+ <div class="section-label"><span>02</span><span>TIKTOK VIDEOS</span></div>
+ <h2 class="display">Watch Videos From<br><em>TikTok.</em></h2>
+ <p class="media-intro">Short powerful clips from Ps Nelufule. Play them right here.</p>
+ <div id="tiktokGrid" class="media-grid media-grid-enhanced" aria-live="polite"></div>
+</div></section>
+
+<!-- 03 AUDIO -->
+<section class="section" id="audio"><div class="container">
+ <div class="section-label"><span>03</span><span>AUDIO & WORSHIP</span></div>
+ <h2 class="display">Listen & be<br><em>refreshed.</em></h2>
+ <p class="media-intro">Enjoy ministry audio. Like and comment to encourage others.</p>
+ <div id="audioGrid" class="media-grid media-grid-enhanced" aria-live="polite"></div>
+</div></section>
+
+
+</main>
+<footer class="site-footer">
+ <div class="footer-top">
+  <div><a class="brand" href="index.html"><span class="brand-mark">PS</span><span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span></a><p class="footer-tagline">BEARING HIS WORD AND POWER TO THE NATIONS.</p></div>
+  <div class="footer-links"><a href="about.html">ABOUT</a><a href="media.html">MEDIA</a><a href="events.html">EVENTS</a><a href="prayer.html">PRAYER</a><a href="invite.html">INVITE THE PASTOR</a></div>
+ </div>
+ <div class="footer-bottom"><span>© <span id="year"></span> PS NELUFULE PHATHUTSHEDZO MINISTRY. ALL RIGHTS RESERVED.</span><a class="footer-admin" href="admin.html">ADMIN LOGIN ↗</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+<script>
+  (function(){
+    const menuBtn = document.getElementById('menuButton');
+    const nav = document.getElementById('navigation');
+    const closeBtn = document.getElementById('closeMenu');
+    if(menuBtn && nav && !menuBtn.dataset.bound){
+      menuBtn.dataset.bound = "1";
+      menuBtn.addEventListener('click', () => {
+        nav.classList.add('open'); nav.setAttribute('aria-hidden','false');
+        menuBtn.setAttribute('aria-expanded','true'); document.body.classList.add('menu-open');
+      });
+    }
+    if(closeBtn && nav){
+      closeBtn.addEventListener('click', () => {
+        nav.classList.remove('open'); nav.setAttribute('aria-hidden','true');
+        if(menuBtn) menuBtn.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open');
+      });
+    }
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+      a.addEventListener('click', ()=>{ if(nav) nav.classList.remove('open'); document.body.classList.remove('menu-open'); });
+    });
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+
+<script>
+// ADMIN-ONLY MODE: All media comes from Supabase / Admin Dashboard.
+const PAGE_MEDIA = [];
+
+function isTestVideo(item){
+  const u = (item.url || "").toLowerCase();
+  const t = (item.title || "").toLowerCase();
+  return u.includes("lgk5dha3-kq") || t.includes("test video");
+}
+function getTikTokId(url){
+  if(!url) return "";
+  const m = url.match(/\/video\/(\d+)/);
+  return m ? m[1] : "";
+}
+function getEmbedUrl(url, type){
+  if(!url) return "";
+  url = url.trim();
+  try{
+    if(url.includes("youtube.com/shorts/")) return "https://www.youtube.com/embed/" + url.split("shorts/")[1].split(/[?/]/)[0];
+    if(url.includes("youtube.com/live/")) return "https://www.youtube.com/embed/" + url.split("live/")[1].split(/[?/]/)[0];
+    if(url.includes("youtube.com/watch")){ const u = new URL(url); const id = u.searchParams.get("v"); if(id) return "https://www.youtube.com/embed/" + id; }
+    if(url.includes("youtu.be/")) return "https://www.youtube.com/embed/" + url.split("youtu.be/")[1].split(/[?/]/)[0];
+    if(url.includes("tiktok.com")){
+      if(url.includes("/embed/")) return url;
+      const id = getTikTokId(url);
+      if(id) return "https://www.tiktok.com/embed/v2/" + id;
+      return url;
+    }
+    if(url.includes("open.spotify.com/") || url.includes("spotify.com/")){
+      if(url.includes("/embed/")) return url;
+      const m = url.match(/spotify\.com\/(track|episode|playlist|album|show)\/([A-Za-z0-9]+)/);
+      if(m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`;
+      return url;
+    }
+  }catch(e){}
+  return url;
+}
+function isConnected(){ return typeof supabaseClient !== "undefined" && !!supabaseClient; }
+async function syncCodeMediaToSupabase(){
+  if(!PAGE_MEDIA.length || !isConnected()) return;
+  for(const item of PAGE_MEDIA){
+    try{
+      const { data } = await supabaseClient.from("media").select("id").eq("url", item.url).maybeSingle();
+      if(!data){
+        const { error } = await supabaseClient.from("media").insert([{ title: item.title, type: item.type, url: item.url, description: item.description || "", platform: item.platform || "youtube" }]);
+        if(error) console.log("Sync error for", item.title, error.message);
+      }
+    }catch(e){ console.log("Sync failed", e.message); }
+  }
+}
+async function getMedia(){
+  let supabaseItems = [];
+  if(isConnected()){
+    try{
+      await syncCodeMediaToSupabase();
+      const { data, error } = await supabaseClient.from("media").select("*").order("created_at", { ascending: false });
+      if(!error && data) supabaseItems = data;
+    }catch(e){ console.log("Supabase load failed", e); }
+  }
+  if(!supabaseItems.length){
+    return PAGE_MEDIA.filter(m => !isTestVideo(m)).map((m,i)=>({ ...m, id: "local-"+i }));
+  }
+  return supabaseItems.filter(m => !isTestVideo(m));
+}
+async function getLikesCount(mediaId){
+  if(!isConnected() || String(mediaId).startsWith("local-")) return 0;
+  const { count, error } = await supabaseClient.from("likes").select("*", { count: "exact", head: true }).eq("media_id", mediaId);
+  if(error) return 0;
+  return count || 0;
+}
+async function getApprovedComments(mediaId){
+  if(!isConnected() || String(mediaId).startsWith("local-")) return [];
+  const { data } = await supabaseClient.from("comments").select("*").eq("media_id", mediaId).eq("status", "approved").order("created_at", { ascending: false });
+  return data || [];
+}
+async function likeMedia(mediaId, btn, countEl){
+  if(String(mediaId).startsWith("local-")){
+    alert("Please wait - connecting to Supabase to save likes. Refresh and try again.");
+    return;
+  }
+  if(!isConnected()){ alert("Supabase not connected. Check supabase.js"); return; }
+  const key = "liked_" + mediaId;
+  if(localStorage.getItem(key)){ alert("You already liked this ❤️"); return; }
+  const { error } = await supabaseClient.from("likes").insert([{ media_id: mediaId }]);
+  if(error){ alert("Error: " + error.message); return; }
+  localStorage.setItem(key, "1");
+  btn.classList.add("liked"); btn.textContent = "❤️ LIKED";
+  const count = await getLikesCount(mediaId);
+  countEl.textContent = count + " likes";
+}
+async function submitComment(mediaId, nameInput, commentInput, msgEl, btn){
+  if(String(mediaId).startsWith("local-")){
+    msgEl.textContent = "Connecting... Please refresh and try again.";
+    msgEl.style.color="red";
+    return;
+  }
+  if(!isConnected()){ msgEl.textContent = "Supabase not connected."; msgEl.style.color="red"; return; }
+  const name = nameInput.value.trim() || "Anonymous";
+  const comment = commentInput.value.trim();
+  if(!comment){ msgEl.textContent = "Please write a comment."; msgEl.style.color="red"; return; }
+  btn.disabled = true; btn.textContent = "POSTING...";
+  const { error } = await supabaseClient.from("comments").insert([{ media_id: mediaId, name, comment, status: "pending" }]);
+  btn.disabled = false; btn.textContent = "POST COMMENT";
+  if(error){ msgEl.textContent = "Error: " + error.message; msgEl.style.color="red"; }
+  else{
+    msgEl.textContent = "Thank you! Your comment is waiting for approval and will show soon. 🙏";
+    msgEl.style.color="green";
+    nameInput.value=""; commentInput.value="";
+  }
+}
+function renderComments(container, comments){
+  container.innerHTML = "";
+  if(!comments.length){ container.innerHTML = `<p style="color:#999;font-size:13px;">No comments yet. Be the first.</p>`; return; }
+  comments.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "comment-item";
+    div.innerHTML = `<b></b> <small></small><p></p>`;
+    div.querySelector("b").textContent = c.name;
+    div.querySelector("small").textContent = new Date(c.created_at).toLocaleDateString();
+    div.querySelector("p").textContent = c.comment;
+    container.append(div);
+  });
+}
+function createMediaCard(item){
+  const card = document.createElement("div");
+  card.className = "media-card";
+  let playerHtml = "";
+  const embed = getEmbedUrl(item.url, item.type);
+  const cleanUrl = (embed.split("?")[0]||"").toLowerCase();
+  const rawUrl = (item.url||"").toLowerCase();
+  const isTikTok = rawUrl.includes("tiktok.com") || embed.includes("tiktok.com/embed");
+  const isSpotify = rawUrl.includes("spotify.com") || embed.includes("spotify.com/embed");
+  const isYouTube = rawUrl.includes("youtube.com") || rawUrl.includes("youtu.be") || embed.includes("youtube.com/embed");
+  if(item.type === "video"){
+    if(isTikTok && getTikTokId(item.url)){
+      playerHtml = `<div class="tiktok-frame"><iframe src="${embed}" allowfullscreen scrolling="no" allow="encrypted-media; picture-in-picture"></iframe></div>`;
+    }
+    else if(isYouTube || embed.includes("youtube.com/embed")) playerHtml = `<div class="media-frame"><iframe src="${embed}" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    else if(cleanUrl.endsWith(".mp4") || cleanUrl.endsWith(".webm") || cleanUrl.endsWith(".mov")) playerHtml = `<video controls src="${embed}" style="max-height:320px"></video>`;
+    else if(isTikTok) playerHtml = `<div style="padding:20px;text-align:center;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#111;">▶ WATCH ON TIKTOK ↗</a><br><small style="color:#999;">Use the full TikTok link with /video/ID - not a short vm.tiktok.com link</small></div>`;
+    else playerHtml = `<div style="padding:20px;text-align:center;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#111;">▶ WATCH VIDEO ↗</a></div>`;
+  } else {
+    if(cleanUrl.endsWith(".mp3") || cleanUrl.endsWith(".m4a") || cleanUrl.endsWith(".wav") || cleanUrl.endsWith(".ogg")) playerHtml = `<div style="padding:10px;"><audio controls src="${embed}" style="width:100%"></audio></div>`;
+    else if(isSpotify || embed.includes("spotify.com/embed")) playerHtml = `<iframe style="border-radius:12px" height="152" src="${embed}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    else if(isSpotify) playerHtml = `<div style="padding:20px;text-align:center;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#111;">▶ LISTEN ON SPOTIFY ↗</a></div>`;
+    else if(isTikTok && getTikTokId(item.url)) playerHtml = `<div class="tiktok-frame"><iframe src="${embed}" allowfullscreen scrolling="no" allow="encrypted-media; picture-in-picture"></iframe></div>`;
+    else playerHtml = `<div style="padding:20px;text-align:center;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#111;">▶ LISTEN ↗</a></div>`;
+  }
+  card.innerHTML = `${playerHtml}<div class="media-body"><h3></h3><p></p>
+    <div class="like-row"><button class="like-btn">❤️ LIKE</button><span class="like-count">0 likes</span></div>
+    <div class="comment-box">
+      <h4 style="font-size:14px;margin:0 0 8px;">Comments</h4>
+      <div class="comments-list"></div>
+      <input type="text" class="comment-name" placeholder="Your name (optional)">
+      <textarea class="comment-text" rows="2" placeholder="Write a comment..."></textarea>
+      <button class="comment-post-btn">POST COMMENT</button>
+      <p class="comment-msg" style="font-size:12px;margin-top:6px;"></p>
+    </div>
+  </div>`;
+  card.querySelector("h3").textContent = item.title;
+  card.querySelector("p").textContent = item.description || "";
+  const likeBtn = card.querySelector(".like-btn");
+  const likeCountEl = card.querySelector(".like-count");
+  const commentsList = card.querySelector(".comments-list");
+  const nameInput = card.querySelector(".comment-name");
+  const commentInput = card.querySelector(".comment-text");
+  const postBtn = card.querySelector(".comment-post-btn");
+  const msgEl = card.querySelector(".comment-msg");
+  getLikesCount(item.id).then(c => likeCountEl.textContent = c + " likes");
+  getApprovedComments(item.id).then(comments => renderComments(commentsList, comments));
+  if(localStorage.getItem("liked_" + item.id)){ likeBtn.classList.add("liked"); likeBtn.textContent = "❤️ LIKED"; }
+  likeBtn.addEventListener("click", () => likeMedia(item.id, likeBtn, likeCountEl));
+  postBtn.addEventListener("click", () => submitComment(item.id, nameInput, commentInput, msgEl, postBtn));
+  return card;
+}
+
+async function loadMediaPage(){
+  const videoGrid = document.getElementById("videoGrid");
+  const tiktokGrid = document.getElementById("tiktokGrid");
+  const audioGrid = document.getElementById("audioGrid");
+  videoGrid.innerHTML = "<p style='color:#999;padding:20px 0;'>Loading videos...</p>";
+  tiktokGrid.innerHTML = "<p style='color:#999;padding:20px 0;'>Loading TikTok...</p>";
+  audioGrid.innerHTML = "<p style='color:#999;padding:20px 0;'>Loading audio...</p>";
+  const all = await getMedia();
+  videoGrid.innerHTML = ""; tiktokGrid.innerHTML = ""; audioGrid.innerHTML = "";
+
+  // FIXED: Split by URL, not by saved platform - so Admin entries sort correctly
+  const isTikTokUrl = (m) => (m.url||"").toLowerCase().includes("tiktok.com");
+  const videos = all.filter(m => m.type === "video" && !isTikTokUrl(m));
+  const tiktoks = all.filter(m => m.type === "video" && isTikTokUrl(m));
+  const audios = all.filter(m => m.type === "audio");
+
+  // Also: if someone saved TikTok as AUDIO by mistake, move it to TikTok section
+  const tiktokAsAudio = all.filter(m => m.type === "audio" && isTikTokUrl(m));
+  tiktokAsAudio.forEach(t => { const i = audios.indexOf(t); if(i>=0) audios.splice(i,1); tiktoks.push(t); });
+
+  if(!videos.length) videoGrid.innerHTML = `<p class="empty-media">No YouTube videos yet. Add from Admin Dashboard.</p>`;
+  else videos.forEach(v => videoGrid.append(createMediaCard(v)));
+  if(!tiktoks.length) tiktokGrid.innerHTML = `<p class="empty-media">No TikTok videos yet. Add from Admin Dashboard.</p>`;
+  else tiktoks.forEach(t => tiktokGrid.append(createMediaCard(t)));
+  if(!audios.length) audioGrid.innerHTML = `<p class="empty-media">No audio yet. Add from Admin Dashboard.</p>`;
+  else audios.forEach(a => audioGrid.append(createMediaCard(a)));
+  if(window.tiktokEmbedLoad) window.tiktokEmbedLoad();
+}
+loadMediaPage();
+</script>
+</body>
+</html>

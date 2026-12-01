@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Ps Nelufule Ministry</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;font-family:Arial,sans-serif;color:#1a1a2e;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+#loginBox{max-width:420px;margin:70px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+#loginBox h2{margin:0 0 6px;font-size:24px}
+#loginBox p{color:#666;font-size:13px}
+.back-home{display:inline-block;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:1px;color:#0f1e3d;text-decoration:none}
+.back-home:hover{color:#c9a227}
+label{display:block;font-size:11px;letter-spacing:1px;color:#666;margin:14px 0 5px;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;max-width:100%}
+textarea{min-height:70px}
+.btn{background:#111;color:#fff;border:0;padding:13px;width:100%;cursor:pointer;letter-spacing:1px;font-size:12px;border-radius:8px;font-weight:700}
+.btn-gold{background:#c9a227}
+#dashboardBox{display:flex;min-height:100vh;max-width:100vw;overflow-x:hidden}
+.sidebar{width:260px;background:#0f1e3d;color:#fff;padding:22px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar .logo{font-weight:900;font-size:18px;line-height:1.2;margin-bottom:4px}
+.sidebar .logo span{color:#c9a227}
+.sidebar small{color:#9aa8c7;font-size:12px}
+.side-search{margin:18px 0}
+.side-search input{background:#1a2f5e;border:0;color:#fff;border-radius:8px}
+.side-search input::placeholder{color:#8aa0c8}
+.menu{margin-top:10px}
+.menu b{font-size:11px;letter-spacing:1px;color:#8aa0c8}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#dbe4ff;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px;margin-top:2px}
+.menu button.active{background:#c9a227;color:#111;font-weight:700}
+.menu button:hover{background:#1a2f5e}
+.menu button.active:hover{background:#c9a227}
+.menu a.menu-link{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#c9a227;color:#111;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;margin-top:2px;text-decoration:none}
+.menu a.menu-link:hover{background:#e2c33a}
+.main{flex:1;padding:22px;min-width:0;max-width:100vw;overflow-x:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.topbar h1{margin:0;font-size:26px}
+.topbar p{margin:4px 0 0;color:#666;font-size:13px}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home-btn{background:#0f1e3d;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center}
+.logout{background:#c0392b;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:18px;max-width:100%;overflow:hidden}
+.card h2{margin:0 0 6px;font-size:19px}
+.card p.sub{color:#666;font-size:13px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.stat{border-radius:12px;padding:18px;color:#fff;min-width:0}
+.stat.blue{background:#2563eb}.stat.gold{background:#d97706}.stat.green{background:#059669}.stat.purple{background:#7c3aed}
+.stat small{font-size:12px;opacity:.9}
+.stat b{font-size:30px;display:block;margin:6px 0 2px}
+.stat span{font-size:12px;opacity:.9}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px;border-bottom:2px solid #eee;color:#666;font-size:11px;letter-spacing:1px}
+td{padding:12px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top;white-space:pre-wrap;overflow-wrap:break-word}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.pill.pending{background:#fef3c7;color:#92400e}.pill.praying,.pill.new{background:#dbeafe;color:#1e40af}.pill.prayed,.pill.completed,.pill.approved,.pill.accepted{background:#d1fae5;color:#065f46}.pill.rejected,.pill.declined{background:#fee2e2;color:#991b1b}.pill.under-review{background:#e0e7ff;color:#3730a3}
+.small-btn{padding:10px 10px;border:0;cursor:pointer;font-size:11px;border-radius:6px;margin-right:5px;margin-top:5px;font-weight:700}
+.approve{background:#059669;color:#fff}.reject{background:#dc2626;color:#fff}.delete{background:#eee}.whatsapp-btn{background:#25D366;color:#fff}.view{background:#111;color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;gap:12px;background:#f9f9f9;padding:12px;border-radius:8px;margin-bottom:10px;max-width:100%}
+.item img{width:80px;height:80px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.item div{flex:1;min-width:0;overflow-wrap:break-word}
+#connError{display:none;background:#fde8e8;border:1px solid #f5c2c2;color:#9b1c1c;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px}
+.list-card{background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:16px;margin-bottom:12px;width:100%;max-width:100%;overflow:hidden}
+.list-card .lc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.list-card .lc-name{font-weight:800;font-size:15px;overflow-wrap:break-word}
+.list-card .lc-meta{font-size:12px;color:#666;line-height:1.6;overflow-wrap:break-word;word-break:break-word}
+.list-card .lc-text{font-size:14px;line-height:1.6;color:#222;white-space:pre-wrap;overflow-wrap:break-word;margin:10px 0}
+.list-card .lc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #eee}
+.list-card .lc-actions .small-btn{margin:0;flex:1 1 110px;text-align:center;padding:11px 6px}
+@media(max-width:820px){
+  #dashboardBox{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static}
+  .stats{grid-template-columns:1fr 1fr}
+  .row2{grid-template-columns:1fr}
+  .main{padding:14px 10px}
+  .card{padding:16px 12px}
+  .topbar h1{font-size:22px}
+  .item{flex-direction:column}
+  .item img{width:100%;height:180px}
+  #pagesTab table{display:block;width:100%}
+  #pagesTab thead{display:none}
+  #pagesTab tbody{display:block}
+  #pagesTab tr{display:block;background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:12px;margin-bottom:10px}
+  #pagesTab td{display:block;width:100%!important;padding:4px 0;border:0}
+  #pagesTab .small-btn{width:100%;margin:6px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- BEFORE LOGIN - HAS BACK TO HOME -->
+<div id="loginBox">
+  <a class="back-home" href="index.html">← BACK TO HOME</a>
+  <h2>Admin Login</h2>
+  <p>Login with your Supabase account to manage the ministry website.</p>
+  <label>EMAIL</label><input id="loginEmail" type="email" placeholder="adminnelufule@gmail.com" autocomplete="email">
+  <label>PASSWORD</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+  <button class="btn" onclick="login()">LOGIN →</button>
+  <p id="loginMsg" style="font-size:13px;margin-top:10px;"></p>
+  <p style="font-size:12px;color:#999;">Created in Supabase > Authentication > Users</p>
+  <p style="text-align:center;margin-top:16px;"><a href="index.html" style="font-size:12px;color:#0f1e3d;font-weight:700;">← Return to Home Page</a></p>
+</div>
+
+<div id="dashboardBox" class="hidden">
+  <aside class="sidebar">
+    <div class="logo">MINISTRY <span>ADMIN</span></div>
+    <small>Management Portal<br>Ps Nelufule Phathutshedzo Ministry</small>
+    <div class="side-search"><input placeholder="🔍 Search..."></div>
+    <div class="menu">
+      <b>MAIN MENU</b>
+      <a class="menu-link" href="index.html">🏠 Back to Home</a>
+      <button class="active" data-tab="dashTab" onclick="showTab('dashTab',this)">📊 Dashboard</button>
+      <button data-tab="prayerTab" onclick="showTab('prayerTab',this)">🙏 Prayer Requests</button>
+      <button data-tab="eventsTab" onclick="showTab('eventsTab',this)">📅 Events</button>
+      <button data-tab="inviteTab" onclick="showTab('inviteTab',this)">✉️ Invitations</button>
+      <button data-tab="mediaTab" onclick="showTab('mediaTab',this)">🎬 YouTube / Media</button>
+      <button data-tab="commentsTab" onclick="showTab('commentsTab',this)">💬 Comments & Likes</button>
+      <button data-tab="pagesTab" onclick="showTab('pagesTab',this)">🌐 Website Pages</button>
+    </div>
+    <div class="menu" style="margin-top:18px"><b>ACCOUNT</b>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+    <p style="font-size:11px;color:#8aa0c8;margin-top:20px;">Logged in as<br><span id="adminEmail"></span></p>
+    <p style="margin-top:14px;"><a href="index.html" style="color:#fff;font-size:12px;font-weight:700;">← Return to Home Page</a></p>
+  </aside>
+
+  <main class="main">
+    <div id="connError">⚠️ Supabase is not connected. Check <b>supabase.js</b> (URL + anon key).</div>
+
+    <div id="dashTab">
+      <div class="topbar"><div><h1>Dashboard</h1><p>Welcome back. Here is what is happening in the ministry today.</p></div><div class="topbar-actions"><a class="home-btn" href="index.html">🏠 HOME</a><button class="logout" onclick="logout()">LOGOUT</button></div></div>
+      <div class="stats">
+        <div class="stat blue"><small>🙏 PRAYER REQUESTS</small><b id="statPrayer">0</b><span>Total prayers received</span></div>
+        <div class="stat gold"><small>📅 UPCOMING EVENTS</small><b id="statEvents">0</b><span>Events published</span></div>
+        <div class="stat green"><small>✉️ INVITATIONS</small><b id="statInvite">0</b><span>Church invitations</span></div>
+        <div class="stat purple"><small>🎬 MEDIA CONTENT</small><b id="statMedia">0</b><span>Videos & Audio</span></div>
+      </div>
+      <div class="card"><h2>Recent Prayer Requests</h2><p class="sub">Latest 5 - click Prayer Requests in sidebar for full list.</p><div id="dashPrayer">Loading...</div></div>
+      <div class="card"><h2>Upcoming Events</h2><div id="dashEvents">Loading...</div></div>
+    </div>
+
+    <div id="prayerTab" class="card hidden"><h2>Prayer Requests</h2><p class="sub">Private - never shown publicly. Reply on WhatsApp or mark as prayed.</p><div id="prayerList">Loading...</div></div>
+
+    <div id="eventsTab" class="card hidden">
+      <h2>Add New Event</h2>
+      <label>EVENT TITLE *</label><input id="eventTitle" placeholder="Encounter '26 Conference">
+      <label>DESCRIPTION</label><textarea id="eventDesc" placeholder="Youth Conference. Ps Nelufule will be ministering."></textarea>
+      <div class="row2"><div><label>START DATE *</label><input id="eventStart" type="date"></div><div><label>END DATE</label><input id="eventEnd" type="date"></div></div>
+      <label>VENUE</label><input id="eventVenue" placeholder="e.g. Thohoyandou Town Hall">
+      <label>POSTER IMAGE - UPLOAD FROM COMPUTER *</label>
+      <input id="eventImageFile" type="file" accept="image/*" onchange="previewPoster(this)">
+      <img id="posterPreview" style="display:none;width:200px;border-radius:8px;margin-top:10px;">
+      <p id="uploadStatus" style="font-size:12px;color:#666;margin:6px 0 0;"></p>
+      <input type="hidden" id="eventImage">
+      <div class="row2"><div><label>GOOGLE MAPS LINK</label><input id="eventMaps" placeholder="https://maps.google.com/..."></div><div><label>REGISTRATION LINK</label><input id="eventReg" placeholder="https://..."></div></div>
+      <button class="btn btn-gold" onclick="saveEvent()">SAVE EVENT →</button><p id="eventMsg" style="font-size:13px;"></p><hr>
+      <h2>All Events</h2><div id="adminEventList">Loading...</div>
+    </div>
+
+    <div id="inviteTab" class="card hidden"><h2>Invitations</h2><p class="sub">From invite.html</p><div id="inviteList">Loading...</div></div>
+
+    <div id="mediaTab" class="card hidden">
+      <h2>Add Audio / Video</h2>
+      <label>TITLE *</label><input id="mediaTitle" placeholder="Sermon Title">
+      <label>TYPE</label><select id="mediaType"><option value="video">VIDEO</option><option value="audio">AUDIO</option></select>
+      <label>PLATFORM</label><select id="mediaPlatform"><option value="youtube">YouTube</option><option value="spotify">Spotify</option><option value="tiktok">TikTok</option><option value="other">Other / MP3 / MP4</option></select>
+      <label>LINK *</label><input id="mediaUrl" placeholder="https://youtube.com/... or https://.../sermon.mp3">
+      <label>DESCRIPTION</label><textarea id="mediaDesc"></textarea>
+      <button class="btn" onclick="saveMedia()">SAVE MEDIA →</button><p id="mediaMsg" style="font-size:13px;"></p><hr>
+      <h2>All Media</h2><div id="mediaList">Loading...</div>
+    </div>
+
+    <div id="commentsTab" class="card hidden"><h2>Comments - Approve / Reject</h2><p class="sub">Only APPROVED comments show on website.</p><div id="commentList">Loading...</div></div>
+
+    <div id="pagesTab" class="card hidden"><h2>Website Pages</h2><p class="sub">These pages are live on your website.</p>
+      <table><tr><th>PAGE</th><th>FILE</th><th>ACTION</th></tr>
+      <tr><td>Home</td><td>index.html</td><td><button class="small-btn view" onclick="window.open('index.html','_blank')">VIEW</button></td></tr>
+      <tr><td>Events</td><td>events.html</td><td><button class="small-btn view" onclick="window.open('events.html','_blank')">VIEW</button></td></tr>
+      <tr><td>Prayer</td><td>prayer.html</td><td><button class="small-btn view" onclick="window.open('prayer.html','_blank')">VIEW</button></td></tr>
+      <tr><td>Invite Ps Nelufule</td><td>invite.html</td><td><button class="small-btn view" onclick="window.open('invite.html','_blank')">VIEW</button></td></tr>
+      <tr><td>Media</td><td>media.html</td><td><button class="small-btn view" onclick="window.open('media.html','_blank')">VIEW</button></td></tr>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+function isConnected(){ if(typeof supabaseClient==="undefined"||!supabaseClient){document.getElementById('connError').style.display='block';return false} return true }
+function pill(s){ s=(s||'pending').toLowerCase(); let c='pending'; if(s==='prayed'||s==='completed'||s==='approved'||s==='accepted')c='completed'; else if(s==='praying'||s==='new')c='praying'; else if(s==='rejected'||s==='declined')c='rejected'; else if(s.includes('review'))c='under-review'; return `<span class="pill ${c}">${s.toUpperCase()}</span>` }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;") }
+function showTab(id,btn){ document.querySelectorAll('.menu button[data-tab]').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active'); ['dashTab','prayerTab','eventsTab','mediaTab','commentsTab','inviteTab','pagesTab'].forEach(t=>document.getElementById(t).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id==='prayerTab')loadPrayers(); if(id==='mediaTab')loadMedia(); if(id==='commentsTab')loadComments(); if(id==='inviteTab')loadInvites(); if(id==='eventsTab')loadEvents(); if(id==='dashTab')loadAll(); }
+async function checkAuth(){ if(!isConnected())return; try{ const {data}=await supabaseClient.auth.getSession(); if(data.session){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashboardBox').classList.remove('hidden'); document.getElementById('adminEmail').textContent=data.session.user.email; loadAll(); } }catch(e){console.log(e); document.getElementById('connError').style.display='block'} }
+async function login(){ if(!isConnected()){document.getElementById('loginMsg').textContent="Supabase not connected.";return} const email=document.getElementById('loginEmail').value.trim(); const password=document.getElementById('loginPass').value; const msg=document.getElementById('loginMsg'); if(!email||!password){msg.textContent="Fill email + password";msg.style.color="red";return} msg.textContent="Logging in..."; msg.style.color="#666"; const {error}=await supabaseClient.auth.signInWithPassword({email,password}); if(error){msg.textContent="Error: "+error.message;msg.style.color="red"} else location.reload(); }
+async function logout(){ if(isConnected())await supabaseClient.auth.signOut(); location.reload(); }
+checkAuth();
+function toWhatsAppNumber(p){ if(!p)return ""; let c=p.replace(/[^0-9]/g,""); if(c.startsWith("0"))c="27"+c.substring(1); return c }
+function replyWhatsApp(phone,txt){ if(!phone){alert("No phone number.");return} window.open(`https://wa.me/${toWhatsAppNumber(phone)}?text=${encodeURIComponent(`Hello, this is Ps Nelufule Phathutshedzo. We received your prayer request: "${txt}". We are praying with you. 🙏`)}`,"_blank") }
+function previewPoster(input){
+  const file = input.files[0];
+  if(!file) return;
+  const img = document.getElementById('posterPreview');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  document.getElementById('uploadStatus').textContent = "Selected: " + file.name + " - will upload when you click SAVE EVENT";
+}
+async function saveEvent(){
+  if(!isConnected())return;
+  const title=document.getElementById('eventTitle').value.trim();
+  const description=document.getElementById('eventDesc').value.trim();
+  const start_date=document.getElementById('eventStart').value;
+  const end_date=document.getElementById('eventEnd').value||null;
+  const venue=document.getElementById('eventVenue').value.trim();
+  const maps_link=document.getElementById('eventMaps').value.trim();
+  const registration_link=document.getElementById('eventReg').value.trim();
+  const msg=document.getElementById('eventMsg');
+  const fileInput=document.getElementById('eventImageFile');
+  if(!title||!start_date){msg.textContent="Fill Title + Start Date";msg.style.color="red";return}
+  if(!fileInput.files[0]){msg.textContent="Please choose a poster image file";msg.style.color="red";return}
+  msg.textContent="Uploading poster... please wait..."; msg.style.color="#666";
+  const file=fileInput.files[0];
+  const fileName=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
+  const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(fileName,file);
+  if(uploadError){msg.textContent="Upload failed: "+uploadError.message;msg.style.color="red";return}
+  const {data:urlData}=supabaseClient.storage.from('event-posters').getPublicUrl(fileName);
+  const image=urlData.publicUrl;
+  const {error}=await supabaseClient.from('events').insert([{title,description,start_date,end_date,image,venue,maps_link,registration_link}]);
+  if(error){msg.textContent="Error: "+error.message;msg.style.color="red"}
+  else{msg.textContent="Event + Poster saved! ✅";msg.style.color="green"; ['eventTitle','eventDesc','eventStart','eventEnd','eventVenue','eventMaps','eventReg'].forEach(i=>document.getElementById(i).value=""); fileInput.value=""; document.getElementById('posterPreview').style.display='none'; document.getElementById('uploadStatus').textContent=""; loadEvents(); loadStats(); }
+}
+async function loadEvents(){ if(!isConnected())return; const list=document.getElementById('adminEventList'); const dash=document.getElementById('dashEvents'); const {data,error}=await supabaseClient.from('events').select('*').order('start_date',{ascending:true}); if(error){list.innerHTML="<p style='color:red'>Error: "+error.message+"</p>";return} if(!data?.length){list.innerHTML="<p>No events yet.</p>";dash.innerHTML="<p>No events yet.</p>";return} list.innerHTML=""; dash.innerHTML=""; data.forEach(ev=>{ const d=document.createElement('div'); d.className='item'; d.innerHTML=`<img src="${ev.image||''}" onerror="this.style.display='none'"><div><b></b><small></small><br><button class="small-btn delete">DELETE</button></div>`; d.querySelector('b').textContent=ev.title; d.querySelector('small').textContent=(ev.description||"")+"\n"+ev.start_date+" → "+(ev.end_date||ev.start_date)+" • "+(ev.venue||""); d.querySelector('.delete').addEventListener('click',()=>deleteEvent(ev.id)); list.append(d); }); data.slice(0,3).forEach(ev=>{ const d=document.createElement('div'); d.className='item'; d.innerHTML=`<div><b></b><small></small></div>`; d.querySelector('b').textContent=ev.title; d.querySelector('small').textContent=ev.start_date+" • "+(ev.venue||""); dash.append(d); }); }
+async function deleteEvent(id){ if(!confirm("Delete this event?"))return; const {error}=await supabaseClient.from('events').delete().eq('id',id); if(error)alert("Delete failed: "+error.message); loadEvents(); loadStats(); }
+async function loadPrayers(){
+  if(!isConnected())return;
+  const list=document.getElementById('prayerList');
+  const dash=document.getElementById('dashPrayer');
+  const {data,error}=await supabaseClient.from('prayer_requests').select('*').order('created_at',{ascending:false});
+  if(error){list.innerHTML="<p style='color:red'>Error: "+error.message+"</p>";return}
+  if(!data?.length){list.innerHTML="<p>No prayer requests yet.</p>";dash.innerHTML="<p>No prayers yet.</p>";return}
+  list.innerHTML="";
+  data.forEach(p=>{
+    const d=document.createElement('div'); d.className='list-card';
+    d.innerHTML=`<div class="lc-top"><div class="lc-name"></div>${pill(p.status)}</div><div class="lc-meta"></div><div class="lc-text"></div><div class="lc-actions"><button class="small-btn approve">✓ PRAYED</button><button class="small-btn whatsapp-btn">WHATSAPP</button><button class="small-btn delete">DELETE</button></div>`;
+    d.querySelector('.lc-name').textContent=p.name||"Anonymous";
+    d.querySelector('.lc-meta').textContent=(p.phone||"")+" • "+(p.email||"")+" • "+new Date(p.created_at).toLocaleDateString();
+    d.querySelector('.lc-text').textContent=p.request||"";
+    d.querySelector('.approve').addEventListener('click',()=>updatePrayer(p.id,'prayed'));
+    d.querySelector('.whatsapp-btn').addEventListener('click',()=>replyWhatsApp(p.phone||"",p.request||""));
+    d.querySelector('.delete').addEventListener('click',()=>deletePrayer(p.id));
+    list.append(d);
+  });
+  dash.innerHTML=""; data.slice(0,5).forEach(p=>{ const d=document.createElement('div'); d.className='item'; d.innerHTML=`<div><b></b><small></small><br>${pill(p.status)}</div>`; d.querySelector('b').textContent=p.name||"Anonymous"; d.querySelector('small').textContent=(p.request||"").substring(0,100); dash.append(d); });
+}
+async function updatePrayer(id,status){ const {error}=await supabaseClient.from('prayer_requests').update({status}).eq('id',id); if(error)alert("Update failed: "+error.message); loadPrayers(); }
+async function deletePrayer(id){ if(!confirm("Delete?"))return; const {error}=await supabaseClient.from('prayer_requests').delete().eq('id',id); if(error)alert("Delete failed: "+error.message); loadPrayers(); loadStats(); }
+async function saveMedia(){ if(!isConnected())return; const title=document.getElementById('mediaTitle').value.trim(); const type=document.getElementById('mediaType').value; const platform=document.getElementById('mediaPlatform').value; const url=document.getElementById('mediaUrl').value.trim(); const description=document.getElementById('mediaDesc').value.trim(); const msg=document.getElementById('mediaMsg'); if(!title||!url){msg.textContent="Fill Title + Link";msg.style.color="red";return} const {error}=await supabaseClient.from('media').insert([{title,type,url,description,platform}]); if(error){msg.textContent="Error: "+error.message;msg.style.color="red"} else{msg.textContent="Media saved!";msg.style.color="green"; document.getElementById('mediaTitle').value=""; document.getElementById('mediaUrl').value=""; document.getElementById('mediaDesc').value=""; loadMedia(); loadStats(); } }
+async function loadMedia(){ if(!isConnected())return; const list=document.getElementById('mediaList'); const {data,error}=await supabaseClient.from('media').select('*').order('created_at',{ascending:false}); if(error){list.innerHTML="<p style='color:red'>Error: "+error.message+"</p>";return} if(!data?.length){list.innerHTML="<p>No media yet.</p>";return} list.innerHTML=""; for(const m of data){ const {count}=await supabaseClient.from('likes').select('*',{count:'exact',head:true}).eq('media_id',m.id); const d=document.createElement('div'); d.className='item'; d.innerHTML=`<div><b></b><small></small><br><span class="pill pending"></span><br><button class="small-btn delete">DELETE</button></div>`; d.querySelector('b').textContent=m.title; d.querySelector('small').textContent=(m.description||"")+"\n"+m.url; d.querySelector('.pill').textContent=(m.platform||m.type||"video").toUpperCase()+" • ❤️ "+(count||0); d.querySelector('.delete').addEventListener('click',()=>deleteMedia(m.id)); list.append(d); } }
+async function deleteMedia(id){ if(!confirm("Delete media?"))return; await supabaseClient.from('likes').delete().eq('media_id',id); await supabaseClient.from('comments').delete().eq('media_id',id); const {error}=await supabaseClient.from('media').delete().eq('id',id); if(error)alert("Delete failed: "+error.message); loadMedia(); loadStats(); }
+async function loadComments(){ if(!isConnected())return; const list=document.getElementById('commentList'); const {data,error}=await supabaseClient.from('comments').select('*, media(title)').order('created_at',{ascending:false}); if(error){list.innerHTML="<p style='color:red'>Error: "+error.message+"</p>";return} if(!data?.length){list.innerHTML="<p>No comments yet.</p>";return} list.innerHTML=""; data.forEach(c=>{ const d=document.createElement('div'); d.className='item'; d.innerHTML=`<div><b></b><small></small><br><span></span><br><button class="small-btn approve">APPROVE ✓</button><button class="small-btn reject">REJECT ✕</button><button class="small-btn delete">DELETE</button></div>`; d.querySelector('b').textContent=(c.name||"Anonymous")+" on: "+(c.media?.title||"Media #"+c.media_id); d.querySelector('small').textContent=c.comment||""; d.querySelector('span').innerHTML=pill(c.status); d.querySelector('.approve').addEventListener('click',()=>updateComment(c.id,'approved')); d.querySelector('.reject').addEventListener('click',()=>updateComment(c.id,'rejected')); d.querySelector('.delete').addEventListener('click',()=>deleteComment(c.id)); list.append(d); }); }
+async function updateComment(id,status){ const {error}=await supabaseClient.from('comments').update({status}).eq('id',id); if(error)alert("Update failed: "+error.message); loadComments(); }
+async function deleteComment(id){ if(!confirm("Delete comment?"))return; const {error}=await supabaseClient.from('comments').delete().eq('id',id); if(error)alert("Delete failed: "+error.message); loadComments(); }
+async function loadInvites(){
+  if(!isConnected())return;
+  const list=document.getElementById('inviteList');
+  const {data,error}=await supabaseClient.from('invitations').select('*').order('created_at',{ascending:false});
+  if(error){list.innerHTML="<p style='color:red'>Error: "+error.message+"</p>";return}
+  if(!data?.length){list.innerHTML="<p>No invitations yet.</p>";return}
+  list.innerHTML="";
+  data.forEach(inv=>{
+    const d=document.createElement('div'); d.className='list-card';
+    d.innerHTML=`<div class="lc-top"><div class="lc-name"></div>${pill(inv.status)}</div><div class="lc-meta"></div><div class="lc-text"></div><div class="lc-actions"><button class="small-btn approve">ACCEPT</button><button class="small-btn reject">DECLINE</button><button class="small-btn delete">DELETE</button></div>`;
+    d.querySelector('.lc-name').textContent=(inv.church_name||"")+" - "+(inv.pastor_name||"");
+    d.querySelector('.lc-meta').textContent=`Phone: ${inv.phone||""} • Email: ${inv.email||""} • Date: ${inv.event_date||""} • Location: ${inv.location||""}`;
+    d.querySelector('.lc-text').textContent=inv.message||"";
+    d.querySelector('.approve').addEventListener('click',()=>updateInvite(inv.id,'accepted'));
+    d.querySelector('.reject').addEventListener('click',()=>updateInvite(inv.id,'declined'));
+    d.querySelector('.delete').addEventListener('click',()=>deleteInvite(inv.id));
+    list.append(d);
+  });
+}
+async function updateInvite(id,status){ const {error}=await supabaseClient.from('invitations').update({status}).eq('id',id); if(error)alert("Update failed: "+error.message); loadInvites(); }
+async function deleteInvite(id){ if(!confirm("Delete invite?"))return; const {error}=await supabaseClient.from('invitations').delete().eq('id',id); if(error)alert("Delete failed: "+error.message); loadInvites(); loadStats(); }
+async function loadStats(){ if(!isConnected())return; try{ const e=await supabaseClient.from('events').select('*',{count:'exact',head:true}); const p=await supabaseClient.from('prayer_requests').select('*',{count:'exact',head:true}); const m=await supabaseClient.from('media').select('*',{count:'exact',head:true}); const i=await supabaseClient.from('invitations').select('*',{count:'exact',head:true}); document.getElementById('statEvents').textContent=e.count||0; document.getElementById('statPrayer').textContent=p.count||0; document.getElementById('statMedia').textContent=m.count||0; document.getElementById('statInvite').textContent=i.count||0; }catch(err){console.log(err)} }
+async function loadAll(){ if(!isConnected())return; loadEvents(); loadPrayers(); loadMedia(); loadComments(); loadInvites(); loadStats(); }
+</script>
+</body>
+</html>

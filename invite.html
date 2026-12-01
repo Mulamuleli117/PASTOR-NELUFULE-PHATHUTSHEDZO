@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Invite Ps Nelufule Phathutshedzo for a service, conference or ministry engagement.">
+<meta name="theme-color" content="#f8f8f4">
+<title>Invite the Pastor | Ps Nelufule Phathutshedzo</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,[STRIPPED]">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+</head>
+<body>
+
+<!-- HEADER - HAMBURGER ONLY -->
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Ps Nelufule Phathutshedzo Ministry home">
+    <span class="brand-mark">PS</span>
+    <span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span>
+  </a>
+  <button class="menu-toggle" id="menuButton" aria-expanded="false" aria-controls="navigation">MENU <span class="bars"><i></i><i></i></span></button>
+</header>
+
+<nav class="nav-overlay" id="navigation" aria-hidden="true">
+  <div class="nav-top"><span>PS NELUFULE PHATHUTSHEDZO MINISTRY</span><button class="nav-close" id="closeMenu" aria-label="Close menu">×</button></div>
+  <div class="nav-links">
+    <a data-page href="index.html"><small>01</small>HOME</a>
+    <a data-page href="about.html"><small>02</small>ABOUT</a>
+    <a data-page href="media.html"><small>03</small>MEDIA</a>
+    <a data-page href="events.html"><small>04</small>EVENTS</a>
+    <a data-page href="prayer.html"><small>05</small>PRAYER REQUEST</a>
+    <a data-page href="invite.html" aria-current="page"><small>06</small>INVITE THE PASTOR</a>
+  </div>
+  <p class="nav-foot">BEARING HIS WORD AND POWER TO THE NATIONS</p>
+</nav>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-kicker">06 — INVITATIONS & ENQUIRIES</span>
+      <h1 class="display">Invite the<br><em>Pastor.</em></h1>
+      <p>We welcome invitations for services, conferences, special gatherings and ministry engagements.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container form-layout">
+
+      <!-- LEFT -->
+      <div class="form-intro">
+        <span class="eyebrow gold">LET'S CONNECT</span>
+        <h2 class="display">Make room<br>for the <em>Word.</em></h2>
+        <p>Send the details of your invitation and the ministry team will follow up with you.</p>
+
+        <div class="invite-steps">
+          <div><span>01</span><p><strong>Share details</strong><br>Fill in date, location and type of engagement.</p></div>
+          <div><span>02</span><p><strong>We follow up</strong><br>The ministry team will confirm availability.</p></div>
+          <div><span>03</span><p><strong>We prepare together</strong><br>We pray and plan for what God will do.</p></div>
+        </div>
+
+        <div class="contact-methods">
+          <a id="whatsappLink" href="https://wa.me/27817930628?text=Hello%20Ps%20Nelufule%20Ministry%2C%20I%20would%20like%20to%20invite%20Ps%20Nelufule" target="_blank">WHATSAPP ↗</a>
+          <a id="emailLink" href="mailto:nelufulepv@gmail.com?subject=Invitation%20for%20Ps%20Nelufule">EMAIL ↗</a>
+        </div>
+        <p style="font-size:12px;color:#666;margin-top:8px;">Or email directly: <a href="mailto:nelufulepv@gmail.com" style="color:#111;font-weight:700;">nelufulepv@gmail.com</a></p>
+
+        <p class="form-note">“There remains rest for you as well.”<br><small>— PS PHATHUTSHEDZO NELUFULE</small></p>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <form class="form-card" id="inviteForm">
+        <h3>Invitation Details</h3>
+        <p class="form-sub">Please fill in as much detail as possible.</p>
+
+        <div class="form-grid-2">
+          <label>YOUR NAME *<input name="name" placeholder="Full name" required></label>
+          <label>EMAIL ADDRESS <small style="font-weight:400;color:#999;">(OPTIONAL)</small><input name="email" id="inviteEmail" type="email" placeholder="you@example.com - optional"></label>
+        </div>
+
+        <div class="form-grid-2">
+          <label>CHURCH / ORGANISATION<input name="organisation" placeholder="Organisation name"></label>
+          <label>PHONE NUMBER<input name="phone" type="tel" placeholder="+27 ..."></label>
+        </div>
+
+        <label>INVITATION TYPE
+          <select name="type">
+            <option>Church service</option>
+            <option>Conference</option>
+            <option>Special event</option>
+            <option>Speaking engagement</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <div class="form-grid-2">
+          <label>EVENT DATE<input name="date" type="date"></label>
+          <label>LOCATION<input name="location" placeholder="City, venue and country"></label>
+        </div>
+
+        <label>MESSAGE *<textarea name="message" rows="5" placeholder="Tell us about the invitation…" required></textarea></label>
+
+        <label class="checkbox-line"><input type="checkbox" id="sendWhatsApp" checked> Also open WhatsApp to send to Pastor</label>
+
+        <button class="dark-button full-btn" type="submit" id="inviteBtn">SEND INVITATION <b>↗</b></button>
+        <p class="form-message" id="inviteMsg" aria-live="polite"></p>
+        <p class="form-privacy">Your details are kept private and only seen by the ministry team.</p>
+      </form>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark">PS</span><span class="brand-name">NELUFULE<br>PHATHUTSHEDZO<br>MINISTRY</span></a>
+      <p class="footer-tagline">BEARING HIS WORD AND POWER TO THE NATIONS.</p>
+    </div>
+    <div class="footer-links">
+      <a href="about.html">ABOUT</a><a href="media.html">MEDIA</a><a href="events.html">EVENTS</a><a href="prayer.html">PRAYER</a><a href="invite.html">INVITE THE PASTOR</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> PS NELUFULE PHATHUTSHEDZO MINISTRY. ALL RIGHTS RESERVED.</span><a class="footer-admin" href="admin.html">ADMIN LOGIN ↗</a></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+<script>
+  (function(){
+    const menuBtn = document.getElementById('menuButton');
+    const nav = document.getElementById('navigation');
+    const closeBtn = document.getElementById('closeMenu');
+    if(menuBtn && nav && !menuBtn.dataset.bound){
+      menuBtn.dataset.bound = "1";
+      menuBtn.addEventListener('click', () => {
+        nav.classList.add('open'); nav.setAttribute('aria-hidden','false');
+        menuBtn.setAttribute('aria-expanded','true'); document.body.classList.add('menu-open');
+      });
+    }
+    if(closeBtn && nav){
+      closeBtn.addEventListener('click', () => {
+        nav.classList.remove('open'); nav.setAttribute('aria-hidden','true');
+        if(menuBtn) menuBtn.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open');
+      });
+    }
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+      a.addEventListener('click', ()=>{ if(nav) nav.classList.remove('open'); document.body.classList.remove('menu-open'); });
+    });
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+  })();
+
+  const PASTOR_WHATSAPP = "27817930628";
+  const PASTOR_EMAIL = "nelufulepv@gmail.com";
+  document.getElementById('inviteForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('inviteBtn');
+    const msg = document.getElementById('inviteMsg');
+    const data = Object.fromEntries(new FormData(form).entries());
+    const pastor_name = (data.name || "").trim();
+    const church_name = (data.organisation || "").trim();
+    const email = (data.email || "").trim() || null;
+    const phone = (data.phone || "").trim();
+    const event_date = data.date || null;
+    const location = (data.location || "").trim();
+    const message = `Type: ${data.type}\n\n${data.message}`;
+
+    msg.textContent = ""; msg.style.color = "red";
+    if(!pastor_name){
+      msg.textContent = "Please enter your name.";
+      document.querySelector('[name="name"]').focus();
+      return;
+    }
+    if(!data.message || !data.message.trim()){
+      msg.textContent = "Please enter your message.";
+      return;
+    }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      msg.textContent = "If you enter an email, please enter a valid one - or leave it empty.";
+      document.getElementById('inviteEmail').focus();
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = "SENDING...";
+    msg.textContent = ""; msg.style.color = "#666";
+    try{
+      if(typeof supabaseClient === "undefined" || !supabaseClient) throw new Error("Supabase not connected. Check supabase.js");
+      const { error } = await supabaseClient.from('invitations').insert([{ pastor_name, church_name, email, phone, event_date, location, message, status: 'new' }]);
+      if(error) throw error;
+      msg.textContent = "Thank you! Your invitation was received. The ministry team will follow up. 🙏";
+      msg.style.color = "green";
+      form.reset();
+      if(document.getElementById('sendWhatsApp').checked){
+        const text = `Hello Ps Nelufule Ministry, I would like to invite Ps Nelufule.\n\nName: ${pastor_name}\nChurch: ${church_name}\nPhone: ${phone}\nEmail: ${email || 'No email provided'}\nDate: ${event_date||''}\nLocation: ${location}\nType: ${data.type}\nMessage: ${data.message}`;
+        window.open(`https://wa.me/${PASTOR_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+      }
+    }catch(err){
+      msg.textContent = "Error: " + err.message;
+      msg.style.color = "red";
+    }finally{
+      btn.disabled = false; btn.textContent = "SEND INVITATION ↗";
+    }
+  });
+</script>
+</body>
+</html>
